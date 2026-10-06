@@ -1,0 +1,7 @@
+Generated hero asset: hero-venue-generated-v3.png
+Method: built-in image_gen tool, using the imagegen skill.
+Reference: polished-v2/hero-aerial-stadium-2x.webp
+This is AI-generated reference-based imagery, not an exact documentary photograph. Original photos remain unchanged.
+
+Final prompt:
+Use case: photorealistic-natural. Asset type: wide 16:9 website hero background, high resolution. Input image 1: architectural subject reference, an actual Saudi sports venue. Create a newly polished photorealistic architectural drone photograph based closely on this venue. Retain its distinctive copper-toned curved envelope, three white barrel roofs, exposed structural front, surrounding courts, low-rise campus and desert-city context; do not redesign the building. Clean, precise yet natural editorial architectural photography, balanced neutral daylight white balance, subtle warm material color, realistic concrete texture, controlled highlights, readable shadow detail, natural greenery and sky, crisp fine detail without sharpening halos. Wide aerial three-quarter composition, whole venue visible, slightly right of center to support existing website text on left, adequate natural setting across left side. No website interface, no text, no logos, no watermark, no baked-in dark gradient or overlay. Avoid CGI/plastic surfaces, exaggerated saturation, teal-orange grading, fantasy skyline, invented architecture, dramatic sunset. This is an AI-generated reference-based image, not a documentary photo.
