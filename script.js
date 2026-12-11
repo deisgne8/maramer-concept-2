@@ -1,3 +1,34 @@
+const sustainability=document.querySelector('.sustainability-overview');
+if(sustainability){
+  const images=[...sustainability.querySelectorAll('[data-sustainability-image]')];
+  const panels=[...sustainability.querySelectorAll('.sustainability-item')];
+  const scene=sustainability.querySelector('.sustainability-scene');
+  let current=-1,frame=0;
+  const update=()=>{
+    frame=0;
+    const target=innerHeight*.55;
+    let closest=0,distance=Infinity;
+    if(getComputedStyle(scene).position==='sticky'){
+      const range=Math.max(1,sustainability.offsetHeight-scene.offsetHeight);
+      const progress=Math.max(0,Math.min(1,(parseFloat(getComputedStyle(scene).top)-sustainability.getBoundingClientRect().top)/range));
+      closest=Math.min(panels.length-1,Math.floor(progress*panels.length));
+    }else{
+      panels.forEach((panel,index)=>{
+        const rect=panel.getBoundingClientRect();
+        const delta=Math.abs(rect.top+rect.height/2-target);
+        if(delta<distance){distance=delta;closest=index;}
+      });
+    }
+    if(closest===current)return;
+    current=closest;
+    images.forEach((image,index)=>image.classList.toggle('is-active',index===current));
+    panels.forEach((panel,index)=>panel.classList.toggle('is-active',index===current));
+  };
+  const requestUpdate=()=>{if(!frame)frame=requestAnimationFrame(update);};
+  addEventListener('scroll',requestUpdate,{passive:true});
+  addEventListener('resize',requestUpdate);
+  update();
+}
 const header=document.querySelector('[data-header]');
 const whyRail=document.querySelector('.why-cards');
 if(whyRail){
@@ -93,7 +124,7 @@ nav.addEventListener('click',event=>{
   }
 });
 
-languageButton.addEventListener('click',()=>{
+languageButton?.addEventListener('click',()=>{
   const html=document.documentElement;
   const arabic=html.lang!=='ar';
   html.lang=arabic?'ar':'en';
